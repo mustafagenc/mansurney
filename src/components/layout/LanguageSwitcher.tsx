@@ -32,7 +32,7 @@ export function LanguageSwitcher({ tone = 'light', className = '' }: { tone?: ke
           const next = e.target.value as Locale;
           const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${next}"]`);
           if (alt) {
-            // hreflang href'leri `NEXT_PUBLIC_SITE_URL` (canlı alan adı) üzerinde mutlaktır;
+            // hreflang href'leri `SITE_URL` (canlı alan adı) üzerinde mutlaktır;
             // yalnızca yolu kullanarak mevcut host'ta (ör. Vercel preview) kalınır.
             const url = new URL(alt.href);
             window.location.assign(url.pathname + window.location.search + window.location.hash);
@@ -58,7 +58,7 @@ export function LanguageSwitcher({ tone = 'light', className = '' }: { tone?: ke
         fill="none"
         stroke="currentColor"
         strokeWidth="1.25"
-        className={`pointer-events-none absolute end-0.5 ${tone === 'dark' ? 'text-kagit' : 'text-murekkep'}`}
+        className={`pointer-events-none absolute inset-e-0.5 ${tone === 'dark' ? 'text-kagit' : 'text-murekkep'}`}
       >
         <path d="M1 1l4 4 4-4" />
       </svg>

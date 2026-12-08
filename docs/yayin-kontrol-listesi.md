@@ -24,7 +24,7 @@ yayına özgü adımlar ve teyitler yer alır.
 - [ ] **Avukata sorulacak:** Aydınlatma metni ile açık rıza aynı onay kutusunda birleşik
       (`Forms.consent`); md. 5/2-c varken açık rıza istenip istenmeyeceği ve aydınlatmanın
       ayrı sunulması avukatla netleştirilmeli.
-- [ ] **Avukata sorulacak:** Google Analytics (`NEXT_PUBLIC_GA_MEASUREMENT_ID` tanımlıysa,
+- [ ] **Avukata sorulacak:** Google Analytics (`GA_MEASUREMENT_ID` tanımlıysa,
       yalnızca Vercel Production'da yüklenir — `src/components/analytics/GoogleAnalytics.tsx`)
       zorunlu olmayan bir izleme çerezi kullanır; Gizlilik Politikası bunu belirtir ancak
       açık rıza gerektiren bir çerez onay bandı eklenip eklenmeyeceği avukatla netleştirilmeli.
@@ -85,7 +85,7 @@ kod bu durumu dürüstçe gösterir (uydurma veri yoktur). Yayından önce hepsi
 - [ ] Depo Vercel'e **Git entegrasyonu** ile bağlandı (push tetiklemeli; ayrı build/install
       komutu girilmesine gerek yok — bkz. [README → Yayın (Vercel)](../README.md#yayın-vercel)).
 - [ ] Şu değişkenler Vercel proje ayarlarında **Production** ve **Preview** için ayrı ayrı
-      girildi: `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `FORM_TO_EMAIL`, `FORM_FROM_EMAIL`,
+      girildi: `SITE_URL`, `RESEND_API_KEY`, `FORM_TO_EMAIL`, `FORM_FROM_EMAIL`,
       `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`.
 - [ ] `FORMS_DRY_RUN` Vercel'de **hiçbir ortamda (Production veya Preview) tanımlı değil**.
       Bu bayrak yalnızca yerel uçtan uca testler içindir; tanımlıyken formlar e-posta

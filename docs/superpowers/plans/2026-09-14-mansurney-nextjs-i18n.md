@@ -261,7 +261,7 @@ test('anasayfa 200 döner', async ({ page }) => {
 - [ ] **Adım 9: `.env.example`**
 
 ```dotenv
-NEXT_PUBLIC_SITE_URL=https://mansurney.vercel.app
+SITE_URL=https://mansurney.vercel.app
 RESEND_API_KEY=
 FORM_TO_EMAIL=neyzen@mansurney.com
 FORM_FROM_EMAIL=Mansur Ney <form@mansurney.com>
@@ -587,7 +587,7 @@ import { isRtl, routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/fonts';
 import '../globals.css';
 
-export const metadata: Metadata = { metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mansurney.vercel.app') };
+export const metadata: Metadata = { metadataBase: new URL(process.env.SITE_URL ?? 'https://mansurney.vercel.app') };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -1524,7 +1524,7 @@ export async function pageMetadata(args: { locale: Locale; title: string; descri
 import type { Article, BreadcrumbList, FAQPage, WithContext } from 'schema-dts';
 import type { Faq } from './content';
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mansurney.vercel.app';
+const site = process.env.SITE_URL ?? 'https://mansurney.vercel.app';
 const abs = (path: string) => new URL(path, site).toString();
 
 export const breadcrumbLd = (items: { name: string; path: string }[]): WithContext<BreadcrumbList> => ({
@@ -3595,7 +3595,7 @@ import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { allRoutes } from '@/lib/routes';
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mansurney.vercel.app';
+const site = process.env.SITE_URL ?? 'https://mansurney.vercel.app';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return allRoutes().flatMap((route) => {
@@ -3617,7 +3617,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 ```ts
 import type { MetadataRoute } from 'next';
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mansurney.vercel.app';
+const site = process.env.SITE_URL ?? 'https://mansurney.vercel.app';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -3827,7 +3827,7 @@ jobs:
       - run: pnpm lint && pnpm typecheck && pnpm test
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
-        env: { FORMS_DRY_RUN: '1', NEXT_PUBLIC_SITE_URL: 'http://localhost:3100' }
+        env: { FORMS_DRY_RUN: '1', SITE_URL: 'http://localhost:3100' }
 ```
 
 > `prelaunch` CI’ya **eklenmez** (içerik onayları gelene kadar her build kırmızı olur); Görev 15’te elle çalıştırılır.

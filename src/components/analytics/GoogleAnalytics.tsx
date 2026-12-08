@@ -7,7 +7,7 @@ import Script from 'next/script';
 // Yalnızca ölçüm kimliği tanımlıysa VE Vercel Production ortamındaysa render edilir;
 // yerel geliştirme ve Preview dağıtımlarının trafiği istatistikleri kirletmesin.
 export function GoogleAnalytics() {
-  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const id = process.env.GA_MEASUREMENT_ID;
   if (!id || process.env.VERCEL_ENV !== 'production') return null;
 
   return (

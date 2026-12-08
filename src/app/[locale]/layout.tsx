@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Meta' });
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mansurney.vercel.app'),
+    metadataBase: new URL(process.env.SITE_URL ?? 'https://mansurney.vercel.app'),
     title: { default: `${t('siteName')} — ${t('tagline')}`, template: `%s — ${t('siteName')}` },
     description: t('defaultDescription'),
     // Hafif PWA: yalnızca "ana ekrana ekle" (bkz. src/app/manifest.ts) — service worker yok.

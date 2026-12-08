@@ -3,7 +3,7 @@ import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { allRoutes } from '@/lib/routes';
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mansurney.com';
+const site = process.env.SITE_URL ?? 'https://mansurney.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return allRoutes().flatMap((route) => {

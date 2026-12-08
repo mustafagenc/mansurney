@@ -1,7 +1,29 @@
-import createMiddleware from 'next-intl/middleware';
-import { routing } from './i18n/routing';
+import { NextResponse, type NextRequest } from 'next/server'
 
-export default createMiddleware(routing);
+import { DEFAULT_LOCALE, internalPath, isLocale, resolvePath } from '@/i18n/config'
 
-// Nokta içeren yollar (eski *.php URL'leri dahil) proxy'ye girmez; onları `vercel.json` redirects karşılar.
-export const config = { matcher: '/((?!api|_next|_vercel|.*\\..*).*)' };
+export function proxy(request: NextRequest) {
+  const result = resolvePath(request.nextUrl.pathname)
+  const url = request.nextUrl.clone()
+
+  // Bilinmeyen yol: dil önekine göre yerelleştirilmiş 404 yakalayıcısına yönlendir.
+  if (!result) {
+    const first = request.nextUrl.pathname.split('/').filter(Boolean)[0]
+    const locale = first && isLocale(first) ? first : DEFAULT_LOCALE
+    url.pathname = `/${locale}/_yok`
+    return NextResponse.rewrite(url)
+  }
+
+  if ('redirect' in result) {
+    url.pathname = result.redirect
+    return NextResponse.redirect(url, 308)
+  }
+
+  url.pathname = internalPath(result)
+  return NextResponse.rewrite(url)
+}
+
+export const config = {
+  // admin, api, _next, _vercel, media ve dosya uzantılı istekler proxy'den geçmez.
+  matcher: ['/((?!(?:admin|api|_next|_vercel|media)(?:/|$)|.*\\..*).*)'],
+}

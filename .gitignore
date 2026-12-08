@@ -54,3 +54,6 @@ next-env.d.ts
 # optimize edilmemiş, canlı siteden çekilen ham görseller (R30 — LFS kurulmadı,
 # ham görseller ekip Drive'ında saklanır; yalnızca optimize çıktıları commitlenir)
 assets-src/
+
+# yerel medya
+public/media/

@@ -3,10 +3,8 @@ allowBuilds:
   '@swc/core': true
   esbuild: true
   sharp: true
-  unrs-resolver: false
-minimumReleaseAgeExclude:
-  - icu-minify@4.14.5
-  - next-intl-swc-plugin-extractor@4.14.5
-  - next-intl@4.14.5
-  - use-intl@4.14.5
-  - zod@4.6.5
+  unrs-resolver: true
+# Güvenlik düzeltmeleri: üst paketler henüz yükseltmediği için alt bağımlılıklar zorlanır.
+overrides:
+  dompurify: ^3.4.17 # monaco-editor üzerinden (Payload paneli)
+  happy-dom: ^21.0.4 # @lexical/headless ve vitest üzerinden

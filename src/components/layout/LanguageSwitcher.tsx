@@ -1,50 +1,48 @@
-'use client';
+'use client'
 
-import { useParams } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
-import { useTransition } from 'react';
-import { usePathname, useRouter } from '@/i18n/navigation';
-import { routing, type Locale } from '@/i18n/routing';
+import { LOCALES, localizedPath, resolvePath, type Locale } from '@/i18n/config'
 
-const labels: Record<Locale, string> = { tr: 'Türkçe', en: 'English', ar: 'العربية' };
+const labels: Record<Locale, string> = { tr: 'Türkçe', en: 'English', ar: 'العربية' }
 
 const tones = {
   light: 'border-murekkep/25 text-murekkep hover:border-murekkep',
   dark: 'border-kagit/30 text-kagit hover:border-kagit',
-} as const;
+} as const
 
-export function LanguageSwitcher({ tone = 'light', className = '' }: { tone?: keyof typeof tones; className?: string }) {
-  const t = useTranslations('Common');
-  const locale = useLocale();
-  const pathname = usePathname();
-  const params = useParams();
-  const router = useRouter();
-  const [pending, startTransition] = useTransition();
-
+export function LanguageSwitcher({
+  locale,
+  label,
+  tone = 'light',
+  className = '',
+}: {
+  locale: Locale
+  label: string
+  tone?: keyof typeof tones
+  className?: string
+}) {
   return (
     <label className={`relative inline-flex items-center ${className}`}>
-      <span className="sr-only">{t('language')}</span>
+      <span className="sr-only">{label}</span>
       <select
         className={`cursor-pointer appearance-none rounded-none border-0 border-b bg-transparent py-1.5 pe-6 ps-0 text-[0.875rem] font-semibold transition-colors disabled:opacity-60 ${tones[tone]}`}
         value={locale}
-        disabled={pending}
         onChange={(e) => {
-          const next = e.target.value as Locale;
-          const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${next}"]`);
+          const next = e.target.value as Locale
+          const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${next}"]`)
           if (alt) {
-            // hreflang href'leri `NEXT_PUBLIC_SITE_URL` (canlı alan adı) üzerinde mutlaktır;
-            // yalnızca yolu kullanarak mevcut host'ta (ör. Vercel preview) kalınır.
-            const url = new URL(alt.href);
-            window.location.assign(url.pathname + window.location.search + window.location.hash);
-            return;
+            const url = new URL(alt.href)
+            window.location.assign(url.pathname + window.location.search + window.location.hash)
+            return
           }
-          startTransition(() =>
-            // @ts-expect-error -- params mevcut rotayla eşleşir (next-intl önerilen kalıp)
-            router.replace({ pathname, params }, { locale: next }),
-          );
+          const resolved = resolvePath(window.location.pathname)
+          const target =
+            resolved && !('redirect' in resolved) && resolved.key !== 'rehber' && resolved.key !== 'yasal'
+              ? localizedPath(resolved.key, next)
+              : localizedPath('home', next)
+          window.location.assign(target + window.location.search + window.location.hash)
         }}
       >
-        {routing.locales.map((l) => (
+        {LOCALES.map((l) => (
           <option key={l} value={l} lang={l} className="text-murekkep">
             {labels[l]}
           </option>
@@ -63,5 +61,5 @@ export function LanguageSwitcher({ tone = 'light', className = '' }: { tone?: ke
         <path d="M1 1l4 4 4-4" />
       </svg>
     </label>
-  );
+  )
 }

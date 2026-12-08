@@ -1,13 +1,10 @@
-import { useTranslations } from 'next-intl';
-import type { ComponentProps } from 'react';
-import { Link } from '@/i18n/navigation';
+import Link from 'next/link'
 
-export type Crumb = { label: string; href?: ComponentProps<typeof Link>['href'] };
+export type Crumb = { label: string; href?: string }
 
-export function Breadcrumbs({ items, className = '' }: { items: Crumb[]; className?: string }) {
-  const t = useTranslations('Common');
+export function Breadcrumbs({ items, label, className = '' }: { items: Crumb[]; label: string; className?: string }) {
   return (
-    <nav aria-label={t('breadcrumb')} className={className}>
+    <nav aria-label={label} className={className}>
       <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.8125rem] leading-snug text-metin-soluk">
         {items.map((c, i) => (
           <li key={i} className="flex items-center gap-2.5">
@@ -29,5 +26,5 @@ export function Breadcrumbs({ items, className = '' }: { items: Crumb[]; classNa
         ))}
       </ol>
     </nav>
-  );
+  )
 }

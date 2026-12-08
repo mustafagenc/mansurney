@@ -1,14 +1,18 @@
-import Image, { type StaticImageData } from 'next/image';
+import Image from 'next/image'
 
-// Okuma genişliğini (65ch) geniş ekranda iki yana aşan (breakout) görsel; altyazı
-// metin sütunu hizasında kalır.
-export function Figure({ src, alt, caption }: { src: StaticImageData; alt: string; caption?: string }) {
+import type { ImageDataLike } from '@/lib/media'
+
+// Okuma genişliğini (65ch) geniş ekranda iki yana aşan (breakout) görsel; altyazı metin sütunu hizasında kalır.
+export function Figure({ src, alt, caption }: { src: ImageDataLike; alt: string; caption?: string }) {
   return (
     <figure className="my-12 md:my-14 lg:-mx-8 2xl:-mx-16">
       <Image
-        src={src}
+        src={src.src}
+        width={src.width}
+        height={src.height}
         alt={alt}
-        placeholder="blur"
+        placeholder={src.blurDataURL ? 'blur' : 'empty'}
+        blurDataURL={src.blurDataURL}
         sizes="(min-width: 1536px) 860px, (min-width: 1024px) 780px, 100vw"
         className="w-full rounded-kart"
       />
@@ -18,5 +22,5 @@ export function Figure({ src, alt, caption }: { src: StaticImageData; alt: strin
         </figcaption>
       )}
     </figure>
-  );
+  )
 }

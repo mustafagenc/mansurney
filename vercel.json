@@ -58,6 +58,7 @@
       "statusCode": 301
     },
     { "source": "/haber.php", "destination": "/", "statusCode": 301 },
-    { "source": "/kategori.php", "destination": "/", "statusCode": 301 }
+    { "source": "/kategori.php", "destination": "/", "statusCode": 301 },
+    { "source": "/mevlevi_sazlari.php", "destination": "/ney-rehberi", "statusCode": 301 }
   ]
 }
